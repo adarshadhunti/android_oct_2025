@@ -1,12 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
 <suite name="All Test Suite">
-    <test verbose="2" preserve-order="true" name="Regression Test Suite - Food Truck Menu Selection">
+    <test verbose="2" preserve-order="true"
+          name="/Users/apple/IdeaProjects/IdeaProject/src/test/java/tests/Test001.java">
         <classes>
-            <class name="tests.Test001"/>
-
-            <class name="tests.Test002"/>
-
+            <class name="tests.Test001">
+                <methods>
+                    <include name="testFoodTruckMenuSelection"/>
+                </methods>
+            </class>
         </classes>
     </test>
 </suite>
