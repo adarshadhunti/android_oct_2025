@@ -33,7 +33,7 @@ public class BasePage {
     protected void takeScreenshot(String actionName) {
         try {
             if (driver != null) {
-                File screenshot = ((TakesScreenshot) driver).getScreenshotAs(OutputType.FILE);
+                File screenshot = driver.getScreenshotAs(OutputType.FILE);
                 String timestamp = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMdd_HHmmss"));
                 String screenshotRelPath = "screenshots/" + actionName + "_" + timestamp + ".png";
                 String screenshotPath = System.getProperty("user.dir") + "/target/chaintest/" + screenshotRelPath;
@@ -56,7 +56,7 @@ public class BasePage {
         try {
             int centerX = element.getLocation().getX() + element.getSize().getWidth() / 2;
             int centerY = element.getLocation().getY() + element.getSize().getHeight() / 2;
-            JavascriptExecutor js = (JavascriptExecutor) driver;
+            JavascriptExecutor js = driver;
             Map<String, Object> params = new HashMap<>();
             params.put("x", centerX);
             params.put("y", centerY);
@@ -71,7 +71,7 @@ public class BasePage {
     // Long-press helper: press at the provided coordinates for durationMillis milliseconds
     public void longPress(int x, int y, long durationMillis) {
         try {
-            JavascriptExecutor js = (JavascriptExecutor) driver;
+            JavascriptExecutor js = driver;
             Map<String, Object> params = new HashMap<>();
             params.put("x", x);
             params.put("y", y);
